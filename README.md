@@ -66,36 +66,6 @@ test metrics must not be used to choose training hyperparameters.
 
 Run `python train_seg.py --help` and `python train_surv.py --help` for all options.
 
-## Changes in this cleaned distribution
-
-- Project and dataset defaults are relative to the repository instead of a
-  specific Windows drive. Fixed the segmentation entry point's UCSF-specific
-  data-root default when selecting another dataset.
-- Shared six identical helper functions, compacted formatting, removed unused
-  imports and standalone model demonstrations. Removed a redundant import retry.
-- Replaced the invalid requirements file (which contained model printouts).
-- Reject nonpositive patch dimensions/split ratios and incompatible survival
-  segmentation class counts before training.
-- Cox loss now uses **Breslow tie handling**: events at the same survival time
-  share the complete risk set. The previous cumulative sum used an incomplete
-  risk set for some tied observations. This correction changes training losses
-  and potentially retrained model results when ties occur. It does not modify
-  previously saved predictions, checkpoints or C-index calculations.
-
-Architecture parameter names and shapes are preserved. No real-cohort retraining
-was performed as part of this cleanup.
-
-## Verification
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-Checked: both command-line entry points, clinical feature listing, six backbone
-forward passes on synthetic 64-cube MRI inputs, imaging-only SPOA projected
-backpropagation, Cox loss/gradient against explicit risk sets, and sliding-window
-padding/edge reconstruction. Source code was compiled and checked for undefined
-names and unused imports. These checks do not replace a full training run.
 
 ## License
 
